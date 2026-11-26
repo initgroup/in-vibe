@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}세미나 신청{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문 바로가기</a>
+  <header class="banner"><nav aria-label="기본 메뉴"><a href="/">인아이티 · 세미나 신청</a></nav></header>
+  <main id="content" tabindex="-1">{% block content %}{% endblock %}</main>
+</body>
+</html>

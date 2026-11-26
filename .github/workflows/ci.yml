@@ -1,0 +1,42 @@
+name: seminar-check
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 01_Source
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: seminar_test
+          POSTGRES_USER: seminar_test
+          POSTGRES_PASSWORD: ci_ephemeral_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U seminar_test -d seminar_test"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGDATABASE: seminar_test
+      PGUSER: seminar_test
+      PGPASSWORD: ci_ephemeral_only
+      APP_ORIGIN: http://127.0.0.1:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            01_Source/requirements.txt
+            01_Source/requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m scripts.check --db

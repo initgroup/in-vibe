@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>세미나 목록</h1>
+{% if seminars %}
+<ul class="list">
+{% for seminar in seminars %}
+  <li><a href="/sessions/{{ seminar.id }}">{{ seminar.title }}</a>
+    <span>{{ seminar.remaining }}자리 남음 / 정원 {{ seminar.capacity }}명</span></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>등록된 세미나가 없습니다.</p>
+{% endif %}
+{% endblock %}
