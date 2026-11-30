@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block title %}신청 마감 · 세미나 신청{% endblock %}
-{% block content %}
-<h1>신청이 마감되었습니다</h1>
-<p>{% if closed %}운영자가 접수를 종료했습니다.{% else %}먼저 접수된 신청으로 정원이 찼습니다.{% endif %} 신청 기록은 추가되지 않았습니다.</p>
-<a href="/sessions/{{ session_id }}">좌석 현황 확인</a>
-{% endblock %}
