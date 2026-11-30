@@ -5,7 +5,7 @@
 Git이 설치된 Windows에서 PowerShell을 열고 실행하세요.
 
 ```powershell
-git clone -b beginner-template https://github.com/initgroup/in-vibe.git
+git clone https://github.com/initgroup/in-vibe.git
 cd in-vibe
 .\start.cmd
 ```
