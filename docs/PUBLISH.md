@@ -16,7 +16,7 @@ $env:GIT_CONFIG_VALUE_0 = (Get-Location).Path.Replace('\', '/')
 git remote get-url origin
 git status --short --branch
 git diff --cached --name-status
-git add -- README.md ARCHITECTURE.md start.cmd stop.cmd restart.cmd scripts/beginner-web.ps1 web/index.html docs/CONTRACT.md docs/DECISIONS.md docs/HANDOFF.md docs/SEMINAR_QUICKSTART.md docs/PUBLISH.md
+git add -- README.md ARCHITECTURE.md start.cmd stop.cmd restart.cmd scripts/beginner-web.ps1 scripts/setup-python.cmd web/index.html docs/CONTRACT.md docs/DECISIONS.md docs/HANDOFF.md docs/SEMINAR_QUICKSTART.md docs/PUBLISH.md
 git diff --cached --stat
 git diff --cached
 ```

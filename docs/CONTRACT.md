@@ -34,7 +34,8 @@
 | Docker가 실행 중이고 로컬 설정이 없는 새 사본에서 `start` | 로컬 설정을 한 번 생성한다. PostgreSQL과 웹이 준비되면 접속 주소를 출력하고 홈이 응답한다. |
 | Docker 실행 파일이 없는 새 사본에서 `start` | Docker 준비 안내를 출력하고 종료 코드 2를 반환한다. 로컬 설정 파일은 생성하지 않는다. |
 | 기존 설정이 있는 상태에서 `stop` 또는 `restart` | 웹과 DB를 함께 중지하거나 재시작한다. 기존 설정과 DB 볼륨을 보존한다. |
-| 개발 환경이 없는 새 사본 또는 기존 가상환경에서 `setup` | `examples/seminar/.venv`를 만들거나 재사용하고 `requirements-dev.txt`를 설치한다. 설치가 실패하면 성공 안내 없이 실패 종료 코드를 반환한다. |
+| 개발 환경이 없는 새 사본 또는 기존 가상환경에서 `scripts/setup-python.cmd` 또는 `tools/service.py setup` | `examples/seminar/.venv`를 만들거나 재사용하고 `requirements-dev.txt`를 설치한다. 설치가 실패하면 성공 안내 없이 실패 종료 코드를 반환한다. |
+| Python 3.12를 실행할 수 없는 Windows에서 `scripts/setup-python.cmd` | 설치 안내와 종료 코드 2를 반환한다. 가상환경을 만들지 않는다. |
 
 ## 공유 파일
 

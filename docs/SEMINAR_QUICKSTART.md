@@ -10,7 +10,9 @@
 | Docker 세미나 서비스 시작 | `.\scripts\start-web.cmd` |
 | Docker 세미나 서비스 중지 | `.\scripts\stop.cmd` |
 | Docker 세미나 서비스 재시작 | `.\scripts\restart.cmd` |
-| 세미나 앱 개발용 Python 가상환경 준비 | `py -3.12 tools/service.py setup` |
+| 세미나 앱 개발용 Python 가상환경 준비 | `.\scripts\setup-python.cmd` |
+
+`.\scripts\setup-python.cmd`는 기존 가상환경을 재사용하고 `requirements-dev.txt`에 따라 앱·테스트 패키지를 설치합니다. 가상환경을 활성화하지 않고도 `.\examples\seminar\.venv\Scripts\python.exe`로 실행할 수 있습니다.
 
 Docker 세미나 서비스는 Docker Desktop을 먼저 실행한 뒤 [8000번 포트](http://127.0.0.1:8000/)에서 확인할 수 있습니다.
 

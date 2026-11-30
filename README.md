@@ -5,7 +5,7 @@
 Git이 설치된 Windows에서 PowerShell을 열고 실행하세요.
 
 ```powershell
-git clone https://github.com/initgroup/in-vibe.git
+git clone -b beginner-template https://github.com/initgroup/in-vibe.git
 cd in-vibe
 .\start.cmd
 ```
@@ -20,6 +20,9 @@ cd in-vibe
 | --- | --- |
 | 하네스 엔지니어링 | Python 3.12를 설치하고 `.\scripts\start-harness.cmd` 실행. 실패 재현과 자동 검사를 체험합니다. |
 | Docker 웹·DB | Python 3.12와 Docker Desktop을 설치하고 Docker Desktop을 켠 뒤 `.\scripts\start-web.cmd` 실행. FastAPI와 PostgreSQL을 사용합니다. |
+| 세미나 앱 로컬 개발 | Python 3.12 설치 후 `.\scripts\setup-python.cmd` 실행. `examples/seminar/.venv`를 만들고 앱·테스트 패키지를 설치합니다. |
+
+가상환경은 세미나 앱을 로컬에서 개발하거나 테스트할 때 사용합니다. 입문 웹, 공통 하네스, Docker 실행에는 로컬 가상환경이 필요 없습니다.
 
 실습 소스는 `harness/`와 `examples/seminar/`에 들어 있습니다. 자세한 실행 절차와 서비스 중지·재시작은 [심화 실습 안내](docs/SEMINAR_QUICKSTART.md)를 참고하세요. 독립 하네스 프로젝트는 [새 프로젝트 안내](docs/STARTER.md)에서 시작할 수 있습니다.
 

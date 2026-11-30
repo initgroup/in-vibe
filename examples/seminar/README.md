@@ -31,7 +31,7 @@ python -B harness/verify_drill.py
 아래 PowerShell 명령은 **이 예제 폴더** 기준입니다. `python --version`이 3.12인지 확인하세요. Windows에서 `py -3.12`로 실행 중이면 첫 줄의 `python`을 그 명령으로 바꿀 수 있습니다.
 
 ```powershell
-py -3.12 ../../tools/service.py setup
+..\..\scripts\setup-python.cmd
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python.exe harness/validate.py
 ```
