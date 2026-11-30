@@ -1,0 +1,40 @@
+# Keep the same default project/volume as the earlier 01_Source starter.
+# Set COMPOSE_PROJECT_NAME to isolate separate workshop deployments.
+name: 01_source
+
+services:
+  db:
+    image: postgres:17
+    ports:
+      - "127.0.0.1:${PGPORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-init_seminar}
+      POSTGRES_USER: ${PGUSER:-seminar}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-}
+    volumes:
+      - seminar_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  db-test:
+    image: postgres:17
+    profiles: ["test"]
+    ports:
+      - "127.0.0.1:${TEST_PGPORT:-55432}:5432"
+    environment:
+      POSTGRES_DB: seminar_test
+      POSTGRES_USER: seminar_test
+      POSTGRES_PASSWORD: ${TEST_PGPASSWORD:-}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U seminar_test -d seminar_test"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  seminar_pg:

@@ -1,0 +1,18 @@
+{
+  "description": "선택 기능. 신뢰한 프로젝트에서 Codex가 마치려 할 때 독립 검사를 한 번 실행합니다.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -c \"alias.init-stop=!python3 -I harness/codex_stop.py\" init-stop",
+            "commandWindows": "git -c \"alias.init-stop=!python -I harness/codex_stop.py\" init-stop",
+            "timeout": 165,
+            "statusMessage": "인아이티 실습 저장소의 검증 결과를 확인합니다."
+          }
+        ]
+      }
+    ]
+  }
+}

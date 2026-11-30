@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+.harness/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+*.zip
+~$*
+
+# Local Git publishing tools
+/pl.cmd
+/scripts/publish.cmd
+/tools/publish.py

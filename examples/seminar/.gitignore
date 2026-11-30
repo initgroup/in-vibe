@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.venv/
+.harness/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+*.zip
+~$*

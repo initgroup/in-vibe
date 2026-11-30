@@ -1,0 +1,32 @@
+name: template-check
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run project checks
+        run: python -B harness/validate.py --profile ci --json --record --verbose
+      - name: Verify independent project generation
+        if: hashFiles('tools/test_scaffold.py') != ''
+        run: python -B -m unittest -v tools.test_scaffold
+      - name: Retain check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-${{ matrix.os }}
+          path: .harness/runs/*.json
+          if-no-files-found: warn

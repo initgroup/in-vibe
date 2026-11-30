@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "decision": {"type": "string", "enum": ["approved", "human_review"]},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["changed_contract", "missing_acceptance", "ambiguous_requirement", "unexpected_change"]
+      }
+    }
+  },
+  "required": ["decision", "findings"],
+  "additionalProperties": false
+}

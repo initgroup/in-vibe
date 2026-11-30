@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "개발 DB 시작",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "up", "-d", "--wait", "db"],
+      "problemMatcher": []
+    },
+    {
+      "label": "개발 DB 마이그레이션",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "scripts.migrate"],
+      "problemMatcher": []
+    },
+    {
+      "label": "품질 검사",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["harness/validate.py", "--json"],
+      "problemMatcher": []
+    },
+    {
+      "label": "시험 전용 DB 시작",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "up", "-d", "--wait", "db-test"],
+      "problemMatcher": []
+    },
+    {
+      "label": "DB 통합 검사",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["harness/validate.py", "--db", "--json"],
+      "problemMatcher": []
+    }
+  ]
+}

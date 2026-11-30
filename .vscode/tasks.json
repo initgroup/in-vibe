@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "작업 맥락 · 수정",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "harness/context.py",
+        "--task",
+        "fix"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "기본 검사",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "harness/validate.py",
+        "--verbose"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "CI 범위·기록",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "harness/validate.py",
+        "--profile",
+        "ci",
+        "--record"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

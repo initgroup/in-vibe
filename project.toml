@@ -1,0 +1,29 @@
+# Commands use an argument array. {python} is the interpreter running the gate.
+[project]
+name = "in-vibe"
+context_limit = 48000
+
+[context]
+common = ["AGENTS.md", "ARCHITECTURE.md", "docs/CONTRACT.md"]
+[context.tasks]
+plan = ["prompts/plan.md", "docs/WORKFLOW.md", "docs/DECISIONS.md"]
+fix = ["prompts/fix.md", "docs/DECISIONS.md", "docs/HANDOFF.md"]
+review = ["prompts/review.md", "docs/OPERATIONS.md", "docs/HANDOFF.md"]
+
+[profiles]
+default = ["context", "tests"]
+ci = ["context", "tests", "cli-smoke"]
+
+[checks.context]
+argv = ["{python}", "-B", "harness/context.py", "--check"]
+timeout = 8
+blocked_codes = [2]
+
+[checks.tests]
+argv = ["{python}", "-B", "harness/run_tests.py", "--require", "tests.test_acceptance"]
+timeout = 45
+blocked_codes = [2]
+
+[checks.cli-smoke]
+argv = ["{python}", "-B", "scripts/smoke.py"]
+timeout = 15

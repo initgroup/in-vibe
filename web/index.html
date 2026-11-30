@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 첫 웹페이지</title>
+  <style>
+    body {
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #eff5f1;
+      color: #18382c;
+      font: 1rem/1.7 system-ui, sans-serif;
+    }
+    main {
+      width: min(34rem, calc(100% - 3rem));
+      padding-block: 3rem;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 7vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+    code {
+      padding: 0.15em 0.35em;
+      border-radius: 0.25em;
+      background: #ddebe2;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>나의 첫 웹페이지</h1>
+    <p><code>web/index.html</code>을 열어 제목을 바꿔 보세요.</p>
+    <p>저장하고 브라우저를 새로고침하면 바로 확인할 수 있습니다.</p>
+  </main>
+</body>
+</html>
