@@ -6,7 +6,13 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$page = Join-Path $root 'web\index.html'
+$webRoot = Join-Path $root 'web'
+$assets = @{
+    '/index.html' = 'text/html; charset=utf-8'
+    '/styles.css' = 'text/css; charset=utf-8'
+    '/game.js' = 'text/javascript; charset=utf-8'
+    '/gomoku.js' = 'text/javascript; charset=utf-8'
+}
 $url = 'http://127.0.0.1:8080/'
 
 # Scope the stop signal to this checkout and Windows user.
@@ -31,23 +37,32 @@ function Stop-Web {
     }
 }
 
-function Write-Page($context) {
+function Write-Asset($context) {
     $response = $context.Response
     try {
+        $path = $context.Request.Url.AbsolutePath
+        if ($path -eq '/') {
+            $path = '/index.html'
+        }
         if (-not [Net.IPAddress]::IsLoopback($context.Request.RemoteEndPoint.Address)) {
             $response.StatusCode = 403
         } elseif ($context.Request.HttpMethod -notin 'GET', 'HEAD') {
             $response.StatusCode = 405
             $response.Headers['Allow'] = 'GET, HEAD'
-        } elseif ($context.Request.Url.AbsolutePath -notin '/', '/index.html') {
+        } elseif ($path -cnotin $assets.Keys) {
             $response.StatusCode = 404
         } else {
-            $html = [IO.File]::ReadAllBytes($page)
-            $response.ContentType = 'text/html; charset=utf-8'
+            $file = Join-Path $webRoot ($path.TrimStart('/'))
+            if (-not [IO.File]::Exists($file)) {
+                $response.StatusCode = 404
+                return
+            }
+            $content = [IO.File]::ReadAllBytes($file)
+            $response.ContentType = $assets[$path]
             $response.Headers['Cache-Control'] = 'no-store'
-            $response.ContentLength64 = $html.Length
+            $response.ContentLength64 = $content.Length
             if ($context.Request.HttpMethod -eq 'GET') {
-                $response.OutputStream.Write($html, 0, $html.Length)
+                $response.OutputStream.Write($content, 0, $content.Length)
             }
         }
     } finally {
@@ -63,8 +78,10 @@ try {
         }
     }
 
-    if (-not [IO.File]::Exists($page)) {
-        throw 'Missing web\index.html. Run from a complete copy of this repository.'
+    foreach ($path in $assets.Keys) {
+        if (-not [IO.File]::Exists((Join-Path $webRoot ($path.TrimStart('/'))))) {
+            throw "Missing web$path. Run from a complete copy of this repository."
+        }
     }
 
     $deadline = [DateTime]::UtcNow.AddSeconds(5)
@@ -103,7 +120,7 @@ try {
                 break
             }
             try {
-                Write-Page ($request.GetAwaiter().GetResult())
+                Write-Asset ($request.GetAwaiter().GetResult())
             } catch {
                 Write-Warning $_.Exception.GetBaseException().Message
             }

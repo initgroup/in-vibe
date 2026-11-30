@@ -2,7 +2,7 @@
 
 | 구성 | 현재 구현 | 업무 교체 시의 경계 |
 | --- | --- | --- |
-| 입문 웹 | `web/index.html`을 루트 `start.cmd`로 실행 | 화면 내용과 스타일은 HTML에서, Windows 로컬 실행은 `scripts/beginner-web.ps1`에서 수정 |
+| 입문 웹 | 루트 `start.cmd`로 브라우저 오목 실행 | `web/index.html`과 `web/styles.css`는 화면을 구성한다. `web/game.js`는 대국 상태와 입력을 다루고 `web/gomoku.js`는 승리 판정과 컴퓨터 수를 계산한다. `scripts/beginner-web.ps1`은 게임 파일을 제공한다. |
 | 업무 입력·출력 | `src/lines.py`의 UTF-8 표준 입출력 | 웹 화면, API, 파일, 배치 등 실제 호출 경로 |
 | 판단 규칙 | 같은 파일의 순수 함수 `normalize` | 저장소·네트워크와 분리한 결정 로직 |
 | 독립된 정답 | `docs/CONTRACT.md`, `tests/cases.json` | 담당자가 확인한 예시·기대 결과와 예외 |
